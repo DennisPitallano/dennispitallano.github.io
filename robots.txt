@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# Leftover Docusaurus starter-template pages
+Disallow: /docs/intro
+Disallow: /docs/tutorial-basics/
+Disallow: /docs/tutorial-extras/
+Disallow: /blog
 
 Sitemap: https://dennispitallano.github.io/sitemap.xml

@@ -19,16 +19,104 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/assets/newsprint/styles.css" />
   <style>
-    /* Resume uses long date-range years — widen the annals year column */
-    .annals::before           { left: 120px; }
-    .annals__item             { grid-template-columns: 105px 30px 1fr; }
-    .annals__item::before     { left: 115px; }
-    .annals__year             { font-size: 15px; white-space: normal; line-height: 1.3; }
+    /* ---- Resume readability layer (scoped to this page) ---- */
+    :root { --ink-soft: #2e2925; --muted: #665b50; }
+    html[data-edition="evening"] { --ink-soft: #cfc3a6; --muted: #a3977f; }
+
+    .paper { max-width: 880px; }
+    body { font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .body { text-align: left; hyphens: manual; text-wrap: pretty; }
+    .lead .body { columns: 1; }
+    .lead p.body:first-of-type::first-letter { all: unset; }
+    .deck { font-size: 19px; line-height: 1.6; color: var(--ink); }
+    .byline { font-size: 13px; letter-spacing: 1px; line-height: 1.8; }
+    .kicker { font-size: 12.5px; letter-spacing: 2.5px; }
+    .article .headline { margin-bottom: 10px; }
+    .masthead__top, .masthead__sub { font-size: 13px; letter-spacing: 2px; }
+    .colophon { font-size: 12.5px; letter-spacing: 1px; }
+
+    /* Availability */
+    .avail {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+      margin: 14px 0 18px; padding: 12px 16px;
+      border: 1px solid var(--rule); background: var(--paper-dark);
+    }
+    .avail__status { font-family: var(--serif-title); font-weight: 700; font-size: 17px; }
+    .avail__dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #2f8f4e; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(47,143,78,.18); }
+    .avail__meta { font-size: 15px; color: var(--ink-soft); flex: 1; min-width: 200px; }
+    .avail__btn {
+      font-family: var(--sans-label); font-size: 12.5px; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    }
+    .avail__btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+    /* Toolkit as a definition grid */
+    .skills { display: grid; grid-template-columns: 190px 1fr; gap: 8px 18px; margin: 6px 0 0; }
+    .skills dt { font-family: var(--sans-label); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+    .skills dd { margin: 0; }
+
+    /* Timeline: readable dates (blackletter is hard to read for numbers) */
+    .annals::before           { left: 128px; }
+    .annals__item             { grid-template-columns: 112px 30px 1fr; padding: 14px 0; }
+    .annals__item::before     { left: 123px; top: 22px; }
+    .annals__year {
+      font-family: var(--sans-label); font-size: 13.5px; letter-spacing: .5px;
+      white-space: normal; line-height: 1.45; padding-top: 4px;
+    }
+    .annals__year small { display: block; color: var(--muted); font-size: 12px; }
+    .annals__item > div { font-size: 17px; line-height: 1.65; }
+    .role { font-family: var(--serif-title); font-weight: 700; font-size: 19px; line-height: 1.3; display: block; }
+    .org { display: block; font-family: var(--sans-label); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 2px 0 6px; }
+    .duties { margin: 0 0 4px; padding-left: 1.1em; }
+    .duties li { margin: 3px 0; }
+    .duties li::marker { color: var(--accent); }
+    .annals__tag { font-size: 11px; letter-spacing: 1px; padding: 2px 7px; }
+
+    /* Selected works */
+    .works__group + .works__group { margin-top: 18px; }
+    .works__label { font-size: 12.5px; }
+    .works__list li { font-size: 17px; padding: 6px 0; }
+    .works__list em { color: var(--ink-soft); }
+    .works__count { font-family: var(--sans-label); font-size: 12px; letter-spacing: .5px; color: var(--accent); margin-left: 6px; white-space: nowrap; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px; margin: 0; }
+    .contact dt { font-family: var(--sans-label); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .contact dd { margin: 0; }
+
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+
     @media (max-width: 600px) {
+      body { font-size: 17px; }
+      .skills, .contact { grid-template-columns: 1fr; gap: 2px 0; }
+      .skills dd, .contact dd { margin-bottom: 10px; }
       .annals::before         { left: 92px; }
       .annals__item           { grid-template-columns: 78px 22px 1fr; gap: 0 8px; }
-      .annals__item::before   { left: 86px; top: 15px; width: 10px; height: 10px; }
+      .annals__item::before   { left: 86px; top: 20px; width: 10px; height: 10px; }
       .annals__year           { font-size: 12px; }
+      .annals__year small     { font-size: 11px; }
+      .annals__item > div     { font-size: 16px; }
+      .role { font-size: 17px; }
+    }
+
+    /* Clean, ink-saving print version (Ctrl/Cmd+P) */
+    @media print {
+      @page { margin: 14mm 14mm; }
+      :root, html[data-edition="evening"] { --ink: #000; --ink-soft: #222; --muted: #444; --paper: #fff; --paper-dark: #fff; --accent: #000; --rule: #999; }
+      body { background: #fff !important; font-size: 11pt; line-height: 1.45; }
+      .paper { max-width: none; padding: 0; }
+      .masthead__top, .masthead__sub, .rule-divider, .colophon, .avail__btn, .no-print { display: none !important; }
+      .masthead h1 { font-size: 26pt; }
+      .article { break-inside: avoid-page; margin-bottom: 12px; padding-bottom: 10px; }
+      .annals__item { break-inside: avoid; padding: 6px 0; }
+      .annals__item > div { font-size: 10.5pt; }
+      .role { font-size: 11.5pt; }
+      a { border: none; color: #000; }
+      .avail { border: none; padding: 0; margin: 6px 0; background: none; }
     }
   </style>
 
@@ -41,11 +129,12 @@
     "url": "https://dennispitallano.github.io/",
     "image": "https://dennispitallano.github.io/img/pita.jpg",
     "email": "mailto:dpitallano@gmail.com",
-    "address": { "@type": "PostalAddress", "addressRegion": "Camarines Norte", "addressCountry": "PH" },
+    "worksFor": { "@type": "Organization", "name": "AgileTechOps Inc.", "url": "https://www.agiletechops.com/" },
     "knowsAbout": [".NET", "C#", "ASP.NET Core", "Blazor", "JavaScript", "React", "Vue", "Angular", "SQL Server", "REST APIs", "Node.js", "Power Platform", "UiPath", "MongoDB", "PostgreSQL"],
     "sameAs": [
       "https://github.com/DennisPitallano",
-      "https://www.linkedin.com/in/dennispitallano/"
+      "https://www.linkedin.com/in/dennispitallano/",
+      "https://stackoverflow.com/users/7022362/pitallano-dennis"
     ]
   }
   </script>
@@ -72,8 +161,13 @@
     <article class="article lead">
       <div class="kicker">Profile · Masthead Biography</div>
       <h2 class="headline">Dennis Pitallano — Full-Stack Developer</h2>
-      <div class="byline">Camarines Norte, Philippines · <a href="mailto:dpitallano@gmail.com">dpitallano@gmail.com</a> · <a href="https://github.com/DennisPitallano" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dennispitallano/" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="deck">Full Stack Developer with 8+ years of experience delivering web applications, back-office systems, REST APIs, and database-driven platforms using C\#, .NET, ASP.NET Core, Blazor, JavaScript, and SQL Server. Experienced in legacy modernization, greenfield builds, and production support.</div>
+      <div class="byline">Philippines · Remote (UTC+8) · <a href="mailto:dpitallano@gmail.com">dpitallano@gmail.com</a> · <a href="https://github.com/DennisPitallano" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dennispitallano/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="avail">
+        <span class="avail__status"><span class="avail__dot" aria-hidden="true"></span>Available for contract &amp; freelance work</span>
+        <span class="avail__meta">Remote-first · PHT (UTC+8) · Replies within 24h</span>
+        <a class="avail__btn" href="mailto:dpitallano@gmail.com?subject=Project%20inquiry">Get in touch</a>
+      </div>
+      <div class="deck">Full Stack Developer with 10+ years of experience delivering web applications, back-office systems, REST APIs, and database-driven platforms using C#, .NET, ASP.NET Core, Blazor, JavaScript, and SQL Server. Experienced in legacy modernization, greenfield builds, and production support.</div>
 
       <p class="body"><strong>Specialties —</strong> Full stack delivery · ASP.NET and Blazor modernization · REST API integration · SQL and NoSQL data workflows · automation-enabled operations.</p>
       <p class="body"><strong>Delivery Profile —</strong> Strong in implementation, maintenance, debugging, migration, and stakeholder collaboration from requirements through production release.</p>
@@ -82,12 +176,14 @@
     <article class="article">
       <div class="kicker">Section I · The Instruments</div>
       <h3 class="headline">Toolkit, Abridged</h3>
-      <p class="body"><strong>Primary stack —</strong> C# · .NET · ASP.NET Core · MVC · Razor Pages · Blazor · JavaScript · HTML · CSS · SQL Server.</p>
-      <p class="body"><strong>Frontend —</strong> Blazor · React · Vue · Angular · jQuery · Bootstrap · Tailwind.</p>
-      <p class="body"><strong>Backend &amp; APIs —</strong> ASP.NET Web API · REST APIs · Node.js · Express · microservices.</p>
-      <p class="body"><strong>Data —</strong> Microsoft SQL Server · MySQL · PostgreSQL · SQLite · MongoDB · Cosmos DB.</p>
-      <p class="body"><strong>Platform &amp; automation —</strong> Power Platform · UiPath · Active Directory workflow automation · AI-assisted development.</p>
-      <p class="body"><strong>Working strengths —</strong> Legacy modernization · greenfield delivery · testing and debugging · production support.</p>
+      <dl class="skills">
+        <dt>Primary stack</dt><dd>C# · .NET · ASP.NET Core · MVC · Razor Pages · Blazor · JavaScript · HTML · CSS · SQL Server</dd>
+        <dt>Frontend</dt><dd>Blazor · React · Vue · Angular · jQuery · Bootstrap · Tailwind</dd>
+        <dt>Backend &amp; APIs</dt><dd>ASP.NET Web API · REST APIs · Node.js · Express · microservices</dd>
+        <dt>Data</dt><dd>Microsoft SQL Server · MySQL · PostgreSQL · SQLite · MongoDB · Cosmos DB</dd>
+        <dt>Platform &amp; automation</dt><dd>Power Platform · UiPath · Active Directory workflow automation · AI-assisted development</dd>
+        <dt>Working strengths</dt><dd>Legacy modernization · greenfield delivery · testing and debugging · production support</dd>
+      </dl>
     </article>
 
     <article class="article">
@@ -95,44 +191,67 @@
       <h3 class="headline">Career Chronicle, Full</h3>
 
       <ol class="annals">
-        <li class="annals__item">
-          <span class="annals__year">2024.4&nbsp;—&nbsp;Now</span>
+        <li class="annals__item annals__item--now">
+          <span class="annals__year">Apr 2024<small>— Present</small></span>
           <div>
-            <strong>Full Stack Developer — AgileTechOps Inc.</strong><br>
-            Maintain and manage desktop and web applications, lead migration from ASP.NET MVC to Blazor, implement business requirements across frontend/backend/API/database layers, and build new applications for back-office management, lender workflows, and loan processing.
-            <br><span class="annals__tag">C#</span><span class="annals__tag">.NET</span><span class="annals__tag">ASP.NET MVC</span><span class="annals__tag">Blazor</span><span class="annals__tag">SQL Server</span>
+            <span class="role">Full Stack Developer</span>
+            <span class="org">AgileTechOps Inc.</span>
+            <ul class="duties">
+              <li>Lead the migration of ASP.NET MVC applications to Blazor.</li>
+              <li>Build new applications for back-office management, lender workflows, and loan processing.</li>
+              <li>Implement business requirements across frontend, backend, API, and database layers.</li>
+              <li>Maintain and manage existing desktop and web applications.</li>
+            </ul>
+            <span class="annals__tag">C#</span><span class="annals__tag">.NET</span><span class="annals__tag">ASP.NET MVC</span><span class="annals__tag">Blazor</span><span class="annals__tag">SQL Server</span>
           </div>
         </li>
         <li class="annals__item">
-          <span class="annals__year">2023.5&nbsp;—&nbsp;2024.4</span>
+          <span class="annals__year">May 2023<small>— Apr 2024</small></span>
           <div>
-            <strong>Full Stack Web / Power Platform Developer — Innovior Inc.</strong><br>
-            Delivered full stack applications for school and university clients, including course and subject monitoring systems; built Power Platform and UiPath automation for employee profiling, payroll scheduling, Active Directory processes, and license management.
-            <br><span class="annals__tag">ASP.NET Core</span><span class="annals__tag">JavaScript</span><span class="annals__tag">Power Platform</span><span class="annals__tag">UiPath</span><span class="annals__tag">REST APIs</span>
+            <span class="role">Full Stack Web / Power Platform Developer</span>
+            <span class="org">Innovior Inc.</span>
+            <ul class="duties">
+              <li>Delivered full stack applications for school and university clients, including course and subject monitoring systems.</li>
+              <li>Built Power Platform and UiPath automation for employee profiling, payroll scheduling, Active Directory processes, and license management.</li>
+            </ul>
+            <span class="annals__tag">ASP.NET Core</span><span class="annals__tag">JavaScript</span><span class="annals__tag">Power Platform</span><span class="annals__tag">UiPath</span><span class="annals__tag">REST APIs</span>
           </div>
         </li>
         <li class="annals__item">
-          <span class="annals__year">2017.6&nbsp;—&nbsp;2023.4</span>
+          <span class="annals__year">Jun 2017<small>— Apr 2023</small></span>
           <div>
-            <strong>Software Developer — Shang Software Solution Inc.</strong><br>
-            Built back-office systems for company and financial operations; integrated payment vendors such as Alipay, Help2Pay, and WeChat; maintained and improved production systems for reliable releases.
-            <br><span class="annals__tag">C#</span><span class="annals__tag">ASP.NET</span><span class="annals__tag">MSSQL</span><span class="annals__tag">Vendor APIs</span>
+            <span class="role">Software Developer</span>
+            <span class="org">Shang Software Solution Inc.</span>
+            <ul class="duties">
+              <li>Built back-office systems for company and financial operations.</li>
+              <li>Integrated payment vendors including Alipay, Help2Pay, and WeChat.</li>
+              <li>Maintained and improved production systems for reliable releases.</li>
+            </ul>
+            <span class="annals__tag">C#</span><span class="annals__tag">ASP.NET</span><span class="annals__tag">MSSQL</span><span class="annals__tag">Vendor APIs</span>
           </div>
         </li>
         <li class="annals__item">
-          <span class="annals__year">2015.9&nbsp;—&nbsp;2017.6</span>
+          <span class="annals__year">Sep 2015<small>— Jun 2017</small></span>
           <div>
-            <strong>.NET Developer — Veridata Network Inc.</strong><br>
-            Contributed to clinic and healthcare software, including CMS and health exchange applications, using ASP.NET, C\#, Web API, and SQL Server.
-            <br><span class="annals__tag">ASP.NET</span><span class="annals__tag">C#</span><span class="annals__tag">Web API</span><span class="annals__tag">SQL Server</span>
+            <span class="role">.NET Developer</span>
+            <span class="org">Veridata Network Inc.</span>
+            <ul class="duties">
+              <li>Contributed to clinic and healthcare software, including CMS and health exchange applications.</li>
+              <li>Worked across ASP.NET, C#, Web API, and SQL Server.</li>
+            </ul>
+            <span class="annals__tag">ASP.NET</span><span class="annals__tag">C#</span><span class="annals__tag">Web API</span><span class="annals__tag">SQL Server</span>
           </div>
         </li>
         <li class="annals__item">
-          <span class="annals__year">2011.6&nbsp;—&nbsp;2015.9</span>
+          <span class="annals__year">Jun 2011<small>— Sep 2015</small></span>
           <div>
-            <strong>Earlier Software Development Roles — Selectbytes, CTFS, Camarines Sur IV EC, iServe</strong><br>
-            Worked on enterprise systems for accounting, inventory, sales, monitoring, warehousing, HR, accounting assistants, and billing/collection applications, including project-based client maintenance work.
-            <br><span class="annals__tag">ASP.NET</span><span class="annals__tag">Windows Apps</span><span class="annals__tag">SQL</span><span class="annals__tag">PHP</span>
+            <span class="role">Earlier Software Development Roles</span>
+            <span class="org">Selectbytes · CTFS · Camarines Sur IV EC · iServe</span>
+            <ul class="duties">
+              <li>Worked on enterprise systems for accounting, inventory, sales, monitoring, warehousing, HR, and billing/collection.</li>
+              <li>Handled project-based maintenance work for clients.</li>
+            </ul>
+            <span class="annals__tag">ASP.NET</span><span class="annals__tag">Windows Apps</span><span class="annals__tag">SQL</span><span class="annals__tag">PHP</span>
           </div>
         </li>
       </ol>
@@ -141,28 +260,47 @@
     <article class="article">
       <div class="kicker">Section III · Filings</div>
       <h3 class="headline">Selected Works &amp; Contributions</h3>
-      <ul class="works__list">
-        <li><a href="https://www.agiletechops.com/" target="_blank" rel="noopener">AgileTechOps</a><span class="works__dot">·</span><em>DevOps consultancy — contributor</em></li>
-        <li><a href="https://www.digibyte.org/" target="_blank" rel="noopener">DigiByte.org</a><span class="works__dot">·</span><em>Official site for the DigiByte blockchain</em></li>
-        <li><a href="https://www.digi-id.io/" target="_blank" rel="noopener">Digi-ID</a><span class="works__dot">·</span><em>Open authentication on DigiByte</em></li>
-        <li><a href="https://dgbwallet.app/" target="_blank" rel="noopener">dgbwallet.app</a><span class="works__dot">·</span><em>Self-custody DGB wallet — personal work</em></li>
-        <li><a href="https://pay.dgbwallet.app/" target="_blank" rel="noopener">pay.dgbwallet.app</a><span class="works__dot">·</span><em>DigiByte payment gateway — personal work</em></li>
-        <li><a href="https://clockinplus.com/" target="_blank" rel="noopener">ClockIn+</a><span class="works__dot">·</span><em>Time tracking &amp; attendance SaaS</em></li>
-        <li><a href="https://github.com/DennisPitallano/BscScan.NetCore" target="_blank" rel="noopener">BscScan.NetCore</a><span class="works__dot">·</span><em>Open-source .NET client on NuGet</em></li>
-        <li><a href="https://github.com/DennisPitallano/Cash.NetCore" target="_blank" rel="noopener">Cash.NetCore</a><span class="works__dot">·</span><em>Open-source .NET client on NuGet</em></li>
-      </ul>
+      <div class="works__group">
+        <div class="works__label">Products</div>
+        <ul class="works__list">
+          <li><a href="https://clockinplus.com/" target="_blank" rel="noopener">ClockIn+</a><span class="works__dot">·</span><em>QR attendance tracking, peer recognition and rewards for teams</em></li>
+          <li><a href="https://earthlings.today/" target="_blank" rel="noopener">Earthlings.today</a><span class="works__dot">·</span><em>A free Earth ID and one link page for everything you are</em></li>
+          <li><a href="https://diskarte-production-10d2.up.railway.app/" target="_blank" rel="noopener">Diskarte</a><span class="works__dot">·</span><em>Philippine task &amp; store marketplace</em></li>
+          <li><a href="https://pay.dgbwallet.app/" target="_blank" rel="noopener">DigiPay</a><span class="works__dot">·</span><em>Non-custodial DigiByte payment gateway</em></li>
+          <li><a href="https://dgbwallet.app/" target="_blank" rel="noopener">dgbwallet.app</a><span class="works__dot">·</span><em>Self-custody DGB wallet</em></li>
+        </ul>
+      </div>
+      <div class="works__group">
+        <div class="works__label">Open Source · NuGet</div>
+        <ul class="works__list">
+          <li><a href="https://www.nuget.org/packages/BscScan.NetCore" target="_blank" rel="noopener">BscScan.NetCore</a><span class="works__dot">·</span><em>.NET client for the BscScan API</em><span class="works__count" data-nuget="BscScan.NetCore">4.8k downloads</span></li>
+          <li><a href="https://www.nuget.org/packages/SideKick.Core" target="_blank" rel="noopener">SideKick.Core</a><span class="works__dot">·</span><em>Lightweight C# helper library</em><span class="works__count" data-nuget="SideKick.Core">3.2k downloads</span></li>
+          <li><a href="https://www.nuget.org/packages/Cash.NetCore" target="_blank" rel="noopener">Cash.NetCore</a><span class="works__dot">·</span><em>.NET client for the Bitcoin Cash API</em><span class="works__count" data-nuget="Cash.NetCore">789 downloads</span></li>
+          <li><a href="https://www.nuget.org/packages/DigiPay" target="_blank" rel="noopener">DigiPay</a><span class="works__dot">·</span><em>.NET SDK for DigiPay</em><span class="works__count" data-nuget="DigiPay">175 downloads</span></li>
+        </ul>
+      </div>
+      <div class="works__group">
+        <div class="works__label">Contributions</div>
+        <ul class="works__list">
+          <li><a href="https://www.digibyte.org/" target="_blank" rel="noopener">DigiByte.org</a><span class="works__dot">·</span><em>Official site for the DigiByte blockchain</em></li>
+          <li><a href="https://www.digi-id.io/" target="_blank" rel="noopener">Digi-ID</a><span class="works__dot">·</span><em>Open authentication on DigiByte</em></li>
+          <li><a href="https://www.agiletechops.com/" target="_blank" rel="noopener">AgileTechOps</a><span class="works__dot">·</span><em>DevOps consultancy</em></li>
+        </ul>
+      </div>
     </article>
 
     <article class="article">
       <div class="kicker">Section IV · Correspondence</div>
       <h3 class="headline">How to Reach the Correspondent</h3>
-      <p class="body"><strong>Dispatch —</strong> <a href="mailto:dpitallano@gmail.com">dpitallano@gmail.com</a></p>
-      <p class="body"><strong>GitHub —</strong> <a href="https://github.com/DennisPitallano" target="_blank" rel="noopener">github.com/DennisPitallano</a></p>
-      <p class="body"><strong>LinkedIn —</strong> <a href="https://www.linkedin.com/in/dennispitallano/" target="_blank" rel="noopener">linkedin.com/in/dennispitallano</a></p>
-      <p class="body"><strong>Stack Overflow —</strong> <a href="https://stackoverflow.com/users/7022362/pitallano-dennis" target="_blank" rel="noopener">/users/7022362</a></p>
-      <p class="body"><strong>Desk —</strong> Camarines Norte, Philippines (UTC+8). Remote-first. References available upon polite request.</p>
+      <dl class="contact">
+        <dt>Email</dt><dd><a href="mailto:dpitallano@gmail.com">dpitallano@gmail.com</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/DennisPitallano" target="_blank" rel="noopener">github.com/DennisPitallano</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/dennispitallano/" target="_blank" rel="noopener">linkedin.com/in/dennispitallano</a></dd>
+        <dt>Stack Overflow</dt><dd><a href="https://stackoverflow.com/users/7022362/pitallano-dennis" target="_blank" rel="noopener">stackoverflow.com/users/7022362</a></dd>
+        <dt>Location</dt><dd>Philippines (UTC+8) · Remote-first · References available upon polite request</dd>
+      </dl>
+      <p class="body no-print" style="margin-top:14px"><a href="/assets/files/DennisPitallano.pdf" target="_blank" rel="noopener">Download PDF ↗</a> · <a href="#" onclick="window.print();return false;">Print this page</a></p>
     </article>
-
     <div class="rule-divider rule-divider--svg" aria-hidden="true">
       <svg viewBox="0 0 240 56" width="220" height="52" role="img" focusable="false">
         <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
@@ -181,7 +319,7 @@
 
     <footer class="colophon">
       <div>© <span id="yr"></span> The Oragon Gazette — Set in Playfair, Old Standard &amp; Special Elite.</div>
-      <div class="u-mt-6"><a href="/">← Front Page</a> · <a href="/blog/">Editorial</a> · <a href="/comics/">Comics</a></div>
+      <div class="u-mt-6"><a href="/">← Front Page</a> · <a href="/docs/bscsan-netcore/get-start.html">Docs</a> · <a href="/comics/">Comics</a></div>
     </footer>
 
   </div>
@@ -213,6 +351,20 @@
         syncLabel();
       });
     })();
+    var els = document.querySelectorAll('[data-nuget]');
+    if (els.length && window.fetch) {
+      fetch('https://azuresearch-usnc.nuget.org/query?q=owner:dennis.pitallano&take=50&prerelease=true')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.data) return;
+          var map = {};
+          d.data.forEach(function (p) { map[p.id.toLowerCase()] = p.totalDownloads; });
+          els.forEach(function (el) {
+            var n = map[el.dataset.nuget.toLowerCase()];
+            if (typeof n === 'number') el.textContent = (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : n) + ' downloads';
+          });
+        }).catch(function () {});
+    }
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
     }
