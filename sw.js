@@ -1,7 +1,7 @@
 /* The Oragon Gazette — Service Worker
    Strategy: stale-while-revalidate for same-origin GET requests.
    Bump VERSION when shipping major changes to bust the cache. */
-const VERSION = 'gazette-v5';
+const VERSION = 'gazette-v6';
 const CORE = [
   '/',
   '/index.html',
