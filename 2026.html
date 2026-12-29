@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-edition="morning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2026 in Review — Dennis Pitallano</title>
+  <meta name="description" content="Dennis Pitallano's 2026: a DigiByte wallet from first commit to 0.14, DigiPay, a redesigned DigiByte.org, the Lumera wedding marketplace, Half the Pot, Earthlings.today and ClockIn+." />
+  <meta name="author" content="Dennis Pitallano" />
+  <meta name="theme-color" content="#f4ecd8" />
+  <link rel="canonical" href="https://dennispitallano.github.io/2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Oragon Gazette" />
+  <meta property="og:title" content="2026 in Review — Dennis Pitallano" />
+  <meta property="og:description" content="A wallet, a wedding marketplace, a redesigned DigiByte.org and a raffle: one year of building, month by month." />
+  <meta property="og:url" content="https://dennispitallano.github.io/2026.html" />
+  <meta property="og:image" content="https://dennispitallano.github.io/img/og-card.png?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/img/favicon.ico" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/img/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/playfair-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oldstandard-400-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <script>
+    /* Same edition key as the rest of the site; set before paint */
+    (function () {
+      var s; try { s = localStorage.getItem('gazette-edition'); } catch (_) {}
+      document.documentElement.dataset.edition = s || (matchMedia('(prefers-color-scheme:dark)').matches ? 'evening' : 'morning');
+    })();
+  </script>
+  <script data-goatcounter="https://dennispitallano.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    :root {
+      --ink:#1a1613; --ink-soft:#2e2925; --ink-muted:#665b50;
+      --paper:#f4ecd8; --paper-mid:#e8dcc0; --accent:#8b0000;
+      --rule:rgba(42,36,31,.18); --rule-strong:rgba(42,36,31,.38);
+      --f-head:"Playfair Display","Old Standard TT",Georgia,serif;
+      --f-body:"Old Standard TT","PT Serif",Georgia,"Times New Roman",serif;
+      --f-mono:"Special Elite","Courier New",monospace;
+    }
+    [data-edition="evening"] {
+      --ink:#e8dcc0; --ink-soft:#cfc3a6; --ink-muted:#a3977f;
+      --paper:#1a1613; --paper-mid:#24201b; --accent:#d4a35a;
+      --rule:rgba(200,180,140,.14); --rule-strong:rgba(200,180,140,.32);
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; border-bottom:1px dotted var(--rule-strong); }
+    a:hover { color:var(--accent); border-bottom:1px solid var(--accent); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    img { display:block; max-width:100%; }
+
+    .page { max-width:760px; margin:0 auto; padding:40px 28px 80px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:52px; font-family:var(--f-mono); font-size:13px; }
+    .topbar a { border-bottom:none; }
+    .edition-btn { background:none; border:1px solid var(--rule-strong); color:var(--ink-muted); font:inherit; padding:5px 12px; cursor:pointer; }
+    .edition-btn:hover { color:var(--ink); border-color:var(--ink-soft); }
+
+    h1 { font-family:var(--f-head); font-weight:700; font-size:clamp(2.3rem,7vw,3.9rem); line-height:1.05; letter-spacing:-.01em; text-wrap:balance; }
+    .lede { font-size:1.18rem; line-height:1.65; color:var(--ink-soft); max-width:34em; margin-top:22px; text-wrap:pretty; }
+    h2 { font-family:var(--f-head); font-size:clamp(1.5rem,4vw,1.9rem); line-height:1.2; text-wrap:balance; }
+    section { margin-top:64px; }
+    section > p { color:var(--ink-soft); margin-top:12px; max-width:36em; text-wrap:pretty; }
+
+    /* Contributions chart */
+    .chart { margin-top:26px; }
+    .bars { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; height:220px; border-bottom:1px solid var(--rule-strong); }
+    .bar { position:relative; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; border:0; background:none; font:inherit; color:inherit; }
+    .bar i { display:block; width:min(100%,34px); height:calc(var(--v) / 1274 * 180px); min-height:2px; background:var(--accent); border-radius:4px 4px 0 0; }
+    .bar b { font-family:var(--f-mono); font-weight:400; font-size:13px; line-height:1; margin-bottom:7px; color:var(--ink); opacity:0; }
+    .bar.is-labelled b, .bar:hover b, .bar:focus-visible b { opacity:1; }
+    .bars:hover .bar:not(:hover) i { opacity:.45; }
+    .months { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; margin-top:8px; font-family:var(--f-mono); font-size:12.5px; color:var(--ink-muted); text-align:center; }
+    .months abbr { text-decoration:none; }
+    .months .m { display:none; }
+    .note { font-size:.92rem; color:var(--ink-muted); margin-top:12px; }
+
+    /* Chronicle */
+    .months-list { list-style:none; margin-top:20px; }
+    .months-list > li { display:grid; grid-template-columns:128px 1fr; gap:22px; padding:22px 0; border-top:1px solid var(--rule); }
+    .when { font-family:var(--f-mono); font-size:14px; color:var(--accent); padding-top:5px; }
+    .months-list h3 { font-family:var(--f-head); font-size:1.22rem; line-height:1.3; }
+    .months-list p { color:var(--ink-soft); margin-top:5px; text-wrap:pretty; }
+    .shot { margin-top:16px; border:1px solid var(--rule-strong); width:100%; height:auto; filter:sepia(.15); }
+
+    /* Ledger */
+    .ledger { width:100%; border-collapse:collapse; margin-top:20px; font-size:1rem; }
+    .ledger th, .ledger td { text-align:left; vertical-align:baseline; padding:12px 0; border-top:1px solid var(--rule); font-weight:400; }
+    .ledger td { font-family:var(--f-head); font-weight:700; font-size:1.3rem; white-space:nowrap; width:128px; padding-right:22px; }
+    .ledger th { color:var(--ink-soft); }
+
+    .thanks { border-top:3px double var(--rule-strong); padding-top:30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .btn { font-family:var(--f-mono); font-size:14px; padding:9px 16px; border:1px solid var(--ink); }
+    .btn:hover { background:var(--ink); color:var(--paper); border:1px solid var(--ink); }
+    .btn--solid { background:var(--ink); color:var(--paper); }
+    .btn--solid:hover { background:var(--accent); border-color:var(--accent); }
+
+    @media (max-width:560px) {
+      .page { padding:28px 18px 60px; }
+      .topbar { margin-bottom:36px; }
+      .months-list > li { grid-template-columns:1fr; gap:2px; }
+      .months .full { display:none; } .months .m { display:inline; }
+      .bar b { font-size:11.5px; }
+      .bar:last-child:not(:hover):not(:focus-visible) b { opacity:0; }
+      .ledger td { width:96px; padding-right:14px; }
+    }
+    @media print { .edition-btn, .actions { display:none; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav class="topbar" aria-label="Site">
+    <a href="/">&larr; The Oragon Gazette</a>
+    <button class="edition-btn" id="editionToggle" type="button">&#9790; Evening</button>
+  </nav>
+
+  <main>
+    <header>
+      <h1>2026: a wallet, a marketplace and a raffle</h1>
+      <p class="lede">I started the year on attendance software. By the end of it I had shipped a self-custody DigiByte wallet, a payment gateway and a weekly raffle, redesigned the DigiByte website, and helped build a wedding marketplace for the Philippines.</p>
+    </header>
+
+    <section aria-labelledby="h-rhythm">
+      <h2 id="h-rhythm">November and December made up 41% of the year</h2>
+      <p>GitHub counted more than 5,800 contributions. November alone had 1,274, as the wallet, DigiPay, Half the Pot and Lumera all moved at once.</p>
+      <figure class="chart">
+        <div class="bars" id="bars" role="group" aria-label="GitHub contributions per month in 2026"></div>
+        <div class="months" id="months" aria-hidden="true"></div>
+        <figcaption class="note">GitHub contributions per month, public and private, as of December 30. Hover or tap a bar for its count.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="h-year">
+      <h2 id="h-year">Month by month</h2>
+      <ol class="months-list">
+        <li>
+          <div class="when">Jan&ndash;Mar</div>
+          <div>
+            <h3>Attendance, errands and classifieds</h3>
+            <p>With my time at AgileTechOps finished in December, I put the first quarter into <a href="https://clockinplus.com/">ClockIn+</a>, QR attendance for teams. In March I started <a href="https://diskarte-production-10d2.up.railway.app/">Diskarte</a>, a Philippine task and store marketplace, and <a href="https://the-daily-classifieds-production.up.railway.app/">The Daily Classifieds</a>.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">April</div>
+          <div>
+            <h3>The wallet begins</h3>
+            <p>The first commit to <a href="https://dgbwallet.app/">dgbwallet.app</a> landed on April 3. By the end of the month it had multisig, Digi-ID sign-in and a 0.1 release. <a href="https://pay.dgbwallet.app/">DigiPay</a>, its non-custodial payment gateway, followed with SDKs for Node, Python and .NET. This site became a newspaper the same month.</p>
+            <img class="shot" src="/img/projects/dgbwallet.webp" alt="The dgbwallet.app home page" width="800" height="500" loading="lazy" decoding="async" />
+          </div>
+        </li>
+        <li>
+          <div class="when">May&ndash;Aug</div>
+          <div>
+            <h3>Lumera, a marketplace for weddings</h3>
+            <p>Most of my middle of the year went into <a href="https://lumera.com.ph/">Lumera</a>, where couples find verified wedding and event suppliers across the Philippines. I worked on supplier onboarding and search, messaging, e-signing and the wedding planner. It is now taking early access requests. In May I also contributed to <a href="https://pilasports.com/">PILA</a>, an app that runs pickleball sessions.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">June</div>
+          <div>
+            <h3>A new DigiByte.org, in 35 locales</h3>
+            <p>My redesign of <a href="https://www.digibyte.org/">the official DigiByte site</a> was <a href="https://github.com/DigiByte-Core/DigiByte.org/pull/166">merged on June 23</a>, with a translation catalog behind every locale. Fixes for mobile, speed and accessibility followed in August.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">July</div>
+          <div>
+            <h3>A government tender, and back to ClockIn+</h3>
+            <p>I published an <a href="https://dennispitallano.github.io/deped-hris-analysis/">independent technical analysis</a> of the Department of Education&rsquo;s HR system bidding document, with a reference architecture and data model. I also came back to ClockIn+ for another 150 commits.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">September</div>
+          <div>
+            <h3>Digi-ID for developers, and Earthlings</h3>
+            <p>My developer-first redesign of <a href="https://www.digi-id.io/">digi-id.io</a> was <a href="https://github.com/DigiByte-Core/digi-id-io/pull/17">merged</a>. I also started <a href="https://earthlings.today/">Earthlings.today</a>, a free Earth ID and link page.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Oct&ndash;Nov</div>
+          <div>
+            <h3>Back to the wallet, at full speed</h3>
+            <p>The wallet gained stronger PIN protection, signing rooms for shared wallets, Spanish, and its own full node. The first code for <a href="https://halfthepot.com/">Half the Pot</a>, a weekly DigiByte 50/50 raffle, was written on November 1.</p>
+            <img class="shot" src="/img/projects/halfthepot.webp" alt="The Half the Pot home page" width="640" height="400" loading="lazy" decoding="async" />
+          </div>
+        </li>
+        <li>
+          <div class="when">December</div>
+          <div>
+            <h3>DigiDollar, a merchant map and a fresh ClockIn+</h3>
+            <p>Minting DigiDollar from the wallet was switched on for everyone on December 10. The wallet also learned to dress for the holidays and read NFC tags. DigiPay added printable shop signs and a public map of places that take DigiByte, and the wallet closed the year at <a href="https://github.com/DennisPitallano/digibyte-wallet/releases/tag/wallet-v0.14.0">version 0.14.0</a>. ClockIn+ got a new website, a shorter sign-up and rebuilt phone screens, and Lumera&rsquo;s mobile screens were reworked for couples.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-ledger">
+      <h2 id="h-ledger">Where the commits went</h2>
+      <table class="ledger">
+        <tbody>
+          <tr><td>1,490+</td><th scope="row"><a href="https://lumera.com.ph/">Lumera</a></th></tr>
+          <tr><td>1,200+</td><th scope="row"><a href="https://github.com/DennisPitallano/digibyte-wallet">dgbwallet.app and DigiPay</a></th></tr>
+          <tr><td>700+</td><th scope="row"><a href="https://clockinplus.com/">ClockIn+</a></th></tr>
+          <tr><td>510+</td><th scope="row"><a href="https://halfthepot.com/">Half the Pot</a></th></tr>
+          <tr><td>390+</td><th scope="row"><a href="https://diskarte-production-10d2.up.railway.app/">Diskarte</a></th></tr>
+          <tr><td>180+</td><th scope="row"><a href="https://earthlings.today/">Earthlings.today</a></th></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-shipped">
+      <h2 id="h-shipped">850 pull requests merged</h2>
+      <p>Of those, 214 were in public repositories and 636 in private ones.</p>
+      <table class="ledger">
+        <tbody>
+          <tr><td>24</td><th scope="row">wallet releases, early betas included</th></tr>
+          <tr><td>15</td><th scope="row">pull requests merged into DigiByte.org</th></tr>
+          <tr><td>3</td><th scope="row">languages with a DigiPay SDK: Node, Python and .NET</th></tr>
+        </tbody>
+      </table>
+      <p class="note">Counted from GitHub on December 30, 2026.</p>
+    </section>
+
+    <section class="thanks" aria-labelledby="h-thanks">
+      <h2 id="h-thanks">Thank you for reading, testing and reporting bugs</h2>
+      <p>I&rsquo;m available for contract and freelance work. If you are building something in .NET, TypeScript or DigiByte, write to me.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:dpitallano@gmail.com?subject=Project%20inquiry">Start a conversation</a>
+        <a class="btn" href="/#work">See the work</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('editionToggle'), html = document.documentElement;
+    function label() { btn.textContent = html.dataset.edition === 'evening' ? '\u2600 Morning' : '\u263E Evening'; }
+    label();
+    btn.addEventListener('click', function () {
+      html.dataset.edition = html.dataset.edition === 'evening' ? 'morning' : 'evening';
+      try { localStorage.setItem('gazette-edition', html.dataset.edition); } catch (_) {}
+      label();
+    });
+
+    var data = [['January',8],['February',140],['March',467],['April',573],['May',428],['June',562],['July',457],['August',375],['September',154],['October',278],['November',1274],['December',1130]];
+    var labelled = { April: 1, November: 1, December: 1 };
+    var bars = document.getElementById('bars'), months = document.getElementById('months');
+    data.forEach(function (d) {
+      var n = d[1].toLocaleString('en-US');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bar' + (labelled[d[0]] ? ' is-labelled' : '');
+      b.style.setProperty('--v', d[1]);
+      b.setAttribute('aria-label', d[0] + ': ' + n + ' contributions');
+      b.innerHTML = '<b>' + n + '</b><i></i>';
+      bars.appendChild(b);
+      var m = document.createElement('span');
+      m.innerHTML = '<span class="full">' + d[0].slice(0, 3) + '</span><span class="m">' + d[0][0] + '</span>';
+      months.appendChild(m);
+    });
+  })();
+</script>
+</body>
+</html>
