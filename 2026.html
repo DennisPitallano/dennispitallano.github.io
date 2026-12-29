@@ -63,6 +63,8 @@
     section { margin-top:64px; }
     section > p { color:var(--ink-soft); margin-top:12px; max-width:36em; text-wrap:pretty; }
 
+    .film { display:block; width:100%; height:auto; margin-top:40px; border:1px solid var(--rule-strong); }
+
     /* Contributions chart */
     .chart { margin-top:26px; }
     .bars { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; height:220px; border-bottom:1px solid var(--rule-strong); }
@@ -106,7 +108,7 @@
       .bar:last-child:not(:hover):not(:focus-visible) b { opacity:0; }
       .ledger td { width:96px; padding-right:14px; }
     }
-    @media print { .edition-btn, .actions { display:none; } }
+    @media print { .film, .edition-btn, .actions { display:none; } }
   </style>
 </head>
 <body>
@@ -121,6 +123,11 @@
       <h1>2026: a wallet, a marketplace and a raffle</h1>
       <p class="lede">I started the year on attendance software. By the end of it I had shipped a self-custody DigiByte wallet, a payment gateway and a weekly raffle, redesigned the DigiByte website, and helped build a wedding marketplace for the Philippines.</p>
     </header>
+
+    <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/2026-recap-poster.webp" aria-label="2026 recap video with voiceover and captions, 1 minute 42 seconds">
+      <source src="/assets/video/2026-recap.mp4" type="video/mp4" />
+      <a href="/assets/video/2026-recap.mp4">Download the recap video</a>
+    </video>
 
     <section aria-labelledby="h-rhythm">
       <h2 id="h-rhythm">November and December made up 41% of the year</h2>

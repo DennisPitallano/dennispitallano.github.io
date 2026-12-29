@@ -1,7 +1,7 @@
 /* The Oragon Gazette — Service Worker
    Strategy: stale-while-revalidate for same-origin GET requests.
    Bump VERSION when shipping major changes to bust the cache. */
-const VERSION = 'gazette-v6';
+const VERSION = 'gazette-v7';
 const CORE = [
   '/',
   '/index.html',
@@ -47,6 +47,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // Skip the service worker itself and the Docusaurus-built /blog and /docs sub-apps
   if (url.pathname === '/sw.js') return;
+  // Let the browser stream video itself (range requests)
+  if (url.pathname.startsWith('/assets/video/')) return;
 
   event.respondWith(
     caches.open(VERSION).then(async (cache) => {
