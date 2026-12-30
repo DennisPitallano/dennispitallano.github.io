@@ -1088,6 +1088,7 @@
       <hr class="footer__rule" />
       <div>The Oragon Gazette &middot; Made with &#127798; in the Philippines</div>
       <div id="footer-date" style="margin-top:3px;opacity:.7;"></div>
+      <div id="footer-visits" style="margin-top:3px;opacity:.7;" hidden></div>
     </footer>
 
   </div>
@@ -1115,6 +1116,21 @@
       var el = document.getElementById('footer-date');
       if (el) el.textContent = new Date().toLocaleDateString('en-US',
         { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    })();
+
+    /* Visit counter: site-wide GoatCounter total. Needs "Allow adding visitor
+       counts on your website" enabled in GoatCounter; stays hidden otherwise. */
+    (function () {
+      var el = document.getElementById('footer-visits');
+      if (!el || !window.fetch) return;
+      fetch('https://dennispitallano.goatcounter.com/counter/TOTAL.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.count) return;
+          el.textContent = 'Circulation: ' + d.count + ' visits';
+          el.hidden = false;
+        })
+        .catch(function () {});
     })();
 
     /* Canvas 2D halftone portrait — no CDN, no WebGL required */
