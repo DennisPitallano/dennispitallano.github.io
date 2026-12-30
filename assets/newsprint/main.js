@@ -1057,7 +1057,7 @@
       body: [
         'Daily drivers: C#, .NET, TypeScript, JavaScript, HTML, CSS, SQL. Familiar terrain: Vue, React, Next.js, NestJS, FastAPI, Xamarin, Bootstrap, Tailwind-adjacent stylesheets.',
         'Data: Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, Redis, SQLite — whichever one the architect picked before lunch.',
-        'Ops-adjacent: Docker, Kubernetes, Nginx, Jenkins, GitHub Actions. Project instruments: Jira, Trello, and a notebook with suspicious coffee stains.',
+        'Operations: Docker, GitHub Actions, Railway, Nginx, with working knowledge of Azure, AWS, Kubernetes and Jenkins. Agentic AI: Claude Code, GitHub Copilot, Codex and Gemini, working from written specs. Project instruments: Jira, Trello, and a notebook with suspicious coffee stains.',
         'Currently learning: whatever the community argued about on Hacker News this morning.'
       ]
     },

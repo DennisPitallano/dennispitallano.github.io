@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Source of DennisPitallano.pdf. To rebuild: open in Chrome, print to PDF (Letter, no headers/footers). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Dennis Pitallano - Full-Stack .NET Developer - Resume</title>
+<meta name="author" content="Dennis Pitallano">
+<style>
+  @page { size: Letter; margin: 12mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 186mm; font: 10pt/1.43 "Segoe UI", Arial, sans-serif; color: #1d2329; font-variant-ligatures: none; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 23pt; line-height: 1.1; margin: 0; letter-spacing: -.3px; color: #10233a; }
+  .title { font-size: 12pt; font-weight: 600; color: #1f5f99; margin: 2px 0 5px; }
+  .contact { font-size: 9pt; color: #3d4650; }
+  h2 { font-size: 11pt; color: #1f5f99; margin: 12px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #b9c6d3; break-after: avoid; }
+  p { margin: 0; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1.5px 0; break-inside: avoid; }
+  li::marker { color: #1f5f99; }
+  .skills p { margin: 2px 0; padding-left: 118px; text-indent: -118px; }
+  .skills b { display: inline-block; width: 118px; text-indent: 0; color: #10233a; }
+  .job { margin-top: 10px; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12px; break-after: avoid; }
+  .head b { font-size: 10.3pt; color: #10233a; }
+  .head span { white-space: nowrap; color: #3d4650; }
+  .item { margin: 4px 0; break-inside: avoid; }
+  .item a { color: #1f5f99; }
+</style>
+</head>
+<body>
+<h1>Dennis Pitallano</h1>
+<p class="title">Full-Stack .NET Developer | Cloud, DevOps, Payments &amp; Agentic AI</p>
+<p class="contact">Philippines (UTC+8), remote | +63 917 497 7221 | <a href="mailto:dpitallano@gmail.com">dpitallano@gmail.com</a><br>
+<a href="https://dennispitallano.github.io">dennispitallano.github.io</a> | <a href="https://github.com/DennisPitallano">github.com/DennisPitallano</a> | <a href="https://www.linkedin.com/in/dennispitallano/">linkedin.com/in/dennispitallano</a></p>
+
+<h2>Summary</h2>
+<p>Full-stack developer with 10+ years in C#, .NET and SQL Server, across lending, payments, healthcare and education. I take products from first commit to production: design, code, tests, containers, deployment and support, using AI agents to speed up delivery. Recent work includes leading an ASP.NET MVC to Blazor migration for lending systems, and running a live crypto wallet and payment gateway on Railway. Available for contract and freelance work.</p>
+
+<h2>Highlights</h2>
+<ul>
+  <li><b>Run what I build:</b> several live products, including a wallet, a payment gateway and a public blockchain node API.</li>
+  <li><b>Ship steadily:</b> 850 pull requests merged and 5,800+ GitHub contributions in 2026.</li>
+  <li><b>Trusted in open source:</b> 9,000+ NuGet downloads; redesigned the official DigiByte.org site, now in 35 locales.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Backend</b>C#, .NET, ASP.NET Core, MVC, Web API, REST APIs, microservices, Node.js, Express</p>
+  <p><b>Frontend</b>Blazor, Razor Pages, TypeScript, JavaScript, React, Vue, Angular, Tailwind, Bootstrap, HTML, CSS</p>
+  <p><b>Data</b>SQL Server, PostgreSQL, MySQL, SQLite, MongoDB, Cosmos DB</p>
+  <p><b>DevOps</b>Docker, Docker Compose, GitHub Actions (CI/CD), Nginx, health checks</p>
+  <p><b>Railway</b>Multi-service production deployments, private networking, volumes, PostgreSQL, storage buckets</p>
+  <p><b>Cloud knowledge</b>Azure (App Service, Blob Storage, Key Vault, Pipelines), AWS (S3, SES), Kubernetes, Jenkins</p>
+  <p><b>Agentic AI</b>Claude Code, GitHub Copilot, Codex, Gemini, spec-driven development (Spec Kit), agent skills, MCP</p>
+  <p><b>Automation</b>Power Platform, UiPath, Active Directory workflows</p>
+</div>
+
+<h2>Selected Products</h2>
+<p class="item"><b><a href="https://dgbwallet.app/">dgbwallet.app</a></b> | Self-custody DigiByte wallet that installs like an app, with multisig and passwordless Digi-ID sign-in. Blazor WebAssembly, ASP.NET Core, Docker, Railway.</p>
+<p class="item"><b><a href="https://pay.dgbwallet.app/">DigiPay</a></b> | Non-custodial payment gateway with .NET, Node and Python SDKs. ASP.NET Core, Blazor, PostgreSQL.</p>
+<p class="item"><b><a href="https://lumera.com.ph/">Lumera</a></b> | Wedding supplier marketplace for the Philippines, in early access. Worked on supplier onboarding, search, messaging, e-signing and the wedding planner.</p>
+<p class="item"><b><a href="https://clockinplus.com/">ClockIn+</a></b> | QR attendance tracking, peer recognition and rewards for teams.</p>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="head"><b>Independent Developer, Products &amp; Open Source</b><span>2020 – Present</span></div>
+  <ul>
+    <li>Designed, built and operate dgbwallet.app and DigiPay as separate Dockerized services on Railway, with health checks and private networking between services.</li>
+    <li>Run a full DigiByte node in production behind a public API and live status board, keeping its RPC interface off the public internet.</li>
+    <li>Develop with AI agents in a spec-driven workflow: I write the spec and plan with the agent, it implements in small tasks, and automated tests check the result before release.</li>
+    <li>Set up GitHub Actions to run .NET and Playwright tests and publish SDKs to NuGet, npm and PyPI.</li>
+    <li>Launched Half the Pot, a weekly raffle with multisig payouts and provably fair draws.</li>
+    <li>Published BscScan.NetCore, Cash.NetCore and SideKick.Core on NuGet.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><b>Full Stack Developer, AgileTechOps Inc.</b><span>Apr 2024 – Dec 2025</span></div>
+  <ul>
+    <li>Led the migration of legacy ASP.NET MVC applications to Blazor, moving them onto a modern .NET codebase.</li>
+    <li>Built new back-office, lender and loan-processing applications from the ground up.</li>
+    <li>Delivered business requirements across frontend, API and database layers, and supported existing web and desktop systems in production.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><b>Full Stack Web / Power Platform Developer, Innovior Inc.</b><span>May 2023 – Apr 2024</span></div>
+  <ul>
+    <li>Built course and subject monitoring systems for school and university clients.</li>
+    <li>Automated employee profiling, payroll scheduling, Active Directory processes and license management with Power Platform and UiPath.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><b>Software Developer, Shang Software Solution Inc.</b><span>Jun 2017 – Apr 2023</span></div>
+  <ul>
+    <li>Integrated payment providers including Alipay, WeChat and Help2Pay.</li>
+    <li>Built and maintained back-office systems for company operations and financial workflows over nearly six years.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><b>.NET Developer, Veridata Network Inc.</b><span>Sep 2015 – Jun 2017</span></div>
+  <ul>
+    <li>Developed a clinic management system and health exchange features with ASP.NET, C#, Web API and SQL Server.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><b>Earlier Software Development Roles</b><span>Jun 2011 – Sep 2015</span></div>
+  <ul>
+    <li><b>Selectbytes:</b> maintained client applications, including projects for RMIA and Weld Australia.</li>
+    <li><b>CTFS:</b> maintained and enhanced the Aperia Mall system for a Singapore-based client.</li>
+    <li><b>Camarines Sur IV Electric Cooperative:</b> built warehousing, HR, accounting, collection and billing systems.</li>
+    <li><b>iServe:</b> contributed to accounting, inventory, sales and monitoring systems.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="head"><span><b>BS Information Technology</b>, Camarines Norte State College</span><span>2006 – 2010</span></div>
+<div class="head"><span><b>BS Computer Science</b>, Mabini Colleges</span><span>2005 – 2006</span></div>
+</body>
+</html>
