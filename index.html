@@ -1123,6 +1123,7 @@
     (function () {
       var el = document.getElementById('footer-visits');
       if (!el || !window.fetch) return;
+      var EARLIER = 177; // front page visits from GoatCounter, 15 Apr to 30 Dec 2026
       var counted = false;
       try { counted = !!sessionStorage.getItem('visit-counted'); } catch (_) {}
       var live = location.hostname === 'dennispitallano.github.io';
@@ -1132,7 +1133,7 @@
         .then(function (d) {
           if (!d || typeof d.value !== 'number') return;
           if (action === 'hit') { try { sessionStorage.setItem('visit-counted', '1'); } catch (_) {} }
-          el.textContent = 'Circulation: ' + d.value.toLocaleString('en-US') + (d.value === 1 ? ' visit' : ' visits');
+          el.textContent = 'Circulation: ' + (EARLIER + d.value).toLocaleString('en-US') + ' visits';
           el.hidden = false;
         })
         .catch(function () {});
